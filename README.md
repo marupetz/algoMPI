@@ -1,0 +1,2 @@
+# algoMPI
+MPI ALGORITMA
