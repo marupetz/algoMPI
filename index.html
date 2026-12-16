@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlgoQuest – Misi Menyusun Algoritma</title>
+<style>
+:root{--ink:#172554;--muted:#64748b;--blue:#2563eb;--cyan:#06b6d4;--paper:#f5f8ff;--line:#dbe5f5;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(145deg,#eaf2ff,#f7fbff 55%,#e8fbff);color:#172554}
+.wrap{max-width:1050px;margin:auto;padding:22px}
+.hero{background:linear-gradient(120deg,#172554,#1d4ed8 62%,#0891b2);color:white;border-radius:26px;padding:28px;position:relative;overflow:hidden;box-shadow:0 15px 35px #1e40af24}
+.hero:after{content:"</>";position:absolute;right:30px;top:4px;font-size:110px;font-weight:900;color:#ffffff18}
+.kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#bae6fd;font-weight:800}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.1;margin:10px 0}
+.hero p{max-width:690px;color:#e0f2fe;line-height:1.6;margin-bottom:0}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.pill{background:#ffffff20;border:1px solid #ffffff40;padding:7px 11px;border-radius:99px;font-size:12px}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:18px;margin-top:18px}
+.side,.panel{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 25px #1e40af0c}
+.side{padding:17px;height:max-content;position:sticky;top:14px}.side h3{margin:3px 0 13px;font-size:14px}
+.nav{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;padding:11px;border-radius:12px;text-align:left;color:#334155;font-weight:700;cursor:pointer;margin:3px 0}
+.nav span{width:27px;height:27px;border-radius:9px;background:#eff6ff;color:#1d4ed8;display:grid;place-items:center}
+.nav.active{background:#eff6ff;color:#1d4ed8}.nav.active span{background:#2563eb;color:#fff}
+.progressbox{margin-top:16px;padding:12px;background:#f8fafc;border-radius:13px}.progressline{height:8px;background:#e2e8f0;border-radius:9px;overflow:hidden;margin-top:8px}.progressline div{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#06b6d4);transition:.3s}
+main{min-width:0}.panel{padding:23px;display:none}.panel.active{display:block}
+h2{margin:0 0 8px;font-size:23px}h3{margin:16px 0 7px}.sub{color:var(--muted);line-height:1.55;margin-top:0}
+.callout{background:#eff6ff;border-left:4px solid #3b82f6;padding:14px 16px;border-radius:12px;line-height:1.6;margin:14px 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.step{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:13px}.step b{display:block;color:#2563eb;font-size:12px;margin-bottom:6px}.step strong{font-size:14px}
+.example{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}.node{background:#f0fdfa;border:1px solid #99f6e4;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:700}.arrow{color:#0891b2;font-weight:900}
+button{font:inherit;cursor:pointer}.primary,.secondary,.move{border:0;border-radius:11px;padding:11px 16px;font-weight:800}
+.primary{background:#2563eb;color:white}.primary:hover{background:#1d4ed8}.secondary{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}.move{background:#f1f5f9;color:#334155;padding:7px 11px}
+.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.challenge{background:#f8fafc;border:1px solid var(--line);border-radius:15px;padding:16px;margin:14px 0}
+.sortitem{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:8px 0}
+.sortitem .txt{font-weight:650;font-size:14px;line-height:1.4}.controls{display:flex;gap:5px;flex-shrink:0}
+.feedback{display:none;padding:13px;border-radius:12px;margin-top:13px;line-height:1.5;font-weight:650}.feedback.show{display:block}.good{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}.bad{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}.question{padding:15px;border:1px solid var(--line);border-radius:14px;margin:13px 0}.question p{font-weight:750;margin:0 0 10px}.option{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:7px 0;cursor:pointer}.option:hover{background:#eff6ff}.option input{margin-right:8px}
+.score{font-size:34px;font-weight:900;color:#2563eb}.result{background:#eff6ff;border-radius:16px;padding:18px;margin-top:15px;display:none}
+.footer{color:#64748b;text-align:center;font-size:12px;padding:20px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static}.side nav{display:grid;grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.panel{padding:17px}.hero{padding:22px}}
+@media(max-width:420px){.steps{grid-template-columns:1fr}.sortitem{align-items:flex-start}.controls{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Media Pembelajaran Interaktif • Informatika Fase D</div>
+  <h1>AlgoQuest 🚀<br>Misi Menyusun Algoritma</h1>
+  <p>Jadilah pemecah masalah! Pelajari cara menyusun langkah yang jelas, logis, dan berurutan untuk menyelesaikan persoalan sehari-hari.</p>
+  <div class="pills"><span class="pill">Kelas IX SMP</span><span class="pill">Berpikir Komputasional</span><span class="pill">Waktu: 15–20 menit</span></div>
+</header>
+<div class="layout">
+<aside class="side">
+  <h3>Jalur Misi</h3>
+  <nav>
+    <button class="nav active" data-page="learn"><span>1</span> Pelajari</button>
+    <button class="nav" data-page="practice"><span>2</span> Latihan</button>
+    <button class="nav" data-page="quiz"><span>3</span> Tantangan</button>
+    <button class="nav" data-page="result"><span>★</span> Hasil Misi</button>
+  </nav>
+  <div class="progressbox">
+    <strong style="font-size:13px">Progres belajar</strong>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:#64748b;margin-top:7px"><span id="progressText">0 dari 3 misi</span><b id="progressPct">0%</b></div>
+    <div class="progressline"><div id="progressBar"></div></div>
+  </div>
+</aside>
+<main>
+<section class="panel active" id="learn">
+  <h2>🎯 Misi 1: Kenali Algoritma</h2>
+  <p class="sub">Tujuan pembelajaran: Peserta didik mampu menyusun urutan langkah algoritma yang logis dan sistematis untuk menyelesaikan masalah sehari-hari.</p>
+  <div class="callout"><b>Apa itu algoritma?</b><br>Algoritma adalah urutan langkah-langkah yang logis, jelas, dan terstruktur untuk menyelesaikan suatu masalah atau mencapai tujuan.</div>
+  <h3>Contoh: Menyiapkan tas sekolah</h3>
+  <p class="sub">Agar tidak ada perlengkapan yang tertinggal, kita dapat mengikuti langkah-langkah berikut.</p>
+  <div class="steps">
+    <div class="step"><b>LANGKAH 1</b><strong>Periksa jadwal pelajaran</strong></div>
+    <div class="step"><b>LANGKAH 2</b><strong>Siapkan buku sesuai jadwal</strong></div>
+    <div class="step"><b>LANGKAH 3</b><strong>Masukkan alat tulis dan tugas</strong></div>
+    <div class="step"><b>LANGKAH 4</b><strong>Periksa kembali isi tas</strong></div>
+  </div>
+  <h3>Ciri-ciri algoritma yang baik</h3>
+  <div class="example"><span class="node">Jelas</span><span class="node">Berurutan</span><span class="node">Logis</span><span class="node">Berakhir / memiliki tujuan</span></div>
+  <div class="callout"><b>Ingat!</b> Jika urutan langkah diubah sembarangan, hasilnya bisa menjadi tidak tepat. Contohnya, memasukkan buku sebelum memeriksa jadwal dapat membuat kita membawa buku yang salah.</div>
+  <div class="btnrow"><button class="primary" onclick="completeLearn()">Saya memahami materi →</button></div>
+</section>
+
+<section class="panel" id="practice">
+  <h2>🧩 Misi 2: Susun Langkahnya!</h2>
+  <p class="sub">Kamu diminta menyusun algoritma sederhana untuk <b>mengirim tugas melalui platform pembelajaran</b>. Gunakan tombol naik (↑) dan turun (↓) untuk mengurutkan langkah.</p>
+  <div class="challenge">
+    <b>Atur urutan dari langkah pertama sampai terakhir:</b>
+    <div id="sortList"></div>
+    <div class="btnrow">
+      <button class="primary" onclick="checkOrder()">Periksa Jawaban</button>
+      <button class="secondary" onclick="shuffleOrder()">Acak Kembali</button>
+    </div>
+    <div id="orderFeedback" class="feedback" aria-live="polite"></div>
+  </div>
+  <p class="sub">Petunjuk: pastikan file tugas sudah siap sebelum membuka dan mengirimkannya.</p>
+</section>
+
+<section class="panel" id="quiz">
+  <h2>⚡ Misi 3: Tantangan Cepat</h2>
+  <p class="sub">Jawab tiga pertanyaan berikut. Pilih satu jawaban yang paling tepat.</p>
+  <form id="quizForm">
+    <div class="question"><p>1. Apa tujuan utama algoritma?</p>
+      <label class="option"><input type="radio" name="q1" value="a"> Membuat komputer terlihat menarik</label>
+      <label class="option"><input type="radio" name="q1" value="b"> Menyelesaikan masalah melalui langkah yang teratur</label>
+      <label class="option"><input type="radio" name="q1" value="c"> Menghapus semua data</label>
+    </div>
+    <div class="question"><p>2. Manakah urutan yang paling tepat untuk mengirim tugas digital?</p>
+      <label class="option"><input type="radio" name="q2" value="a"> Klik kirim → pilih file → buka tugas</label>
+      <label class="option"><input type="radio" name="q2" value="b"> Pilih file → buat tugas → tutup aplikasi</label>
+      <label class="option"><input type="radio" name="q2" value="c"> Buka platform → pilih tugas → unggah file → klik kirim</label>
+    </div>
+    <div class="question"><p>3. Mengapa langkah algoritma harus disusun secara logis?</p>
+      <label class="option"><input type="radio" name="q3" value="a"> Agar proses berjalan benar dan mencapai tujuan</label>
+      <label class="option"><input type="radio" name="q3" value="b"> Agar jumlah langkah selalu banyak</label>
+      <label class="option"><input type="radio" name="q3" value="c"> Agar masalah menjadi lebih rumit</label>
+    </div>
+    <button class="primary" type="button" onclick="submitQuiz()">Kirim Jawaban</button>
+    <div id="quizFeedback" class="feedback" aria-live="polite"></div>
+  </form>
+</section>
+
+<section class="panel" id="result">
+  <h2>🏆 Hasil Misi AlgoQuest</h2>
+  <p class="sub">Berikut capaian belajarmu pada media interaktif ini.</p>
+  <div class="challenge">
+    <div class="score" id="finalScore">0</div>
+    <b>Skor tantangan dari 100</b>
+    <p id="resultMessage" class="sub">Selesaikan misi belajar dan tantangan untuk melihat hasil.</p>
+    <div class="progressline"><div id="scoreBar"></div></div>
+  </div>
+  <h3>Refleksi singkat</h3>
+  <p>Di mana kamu menemukan algoritma dalam kehidupan sehari-hari?</p>
+  <textarea id="reflection" rows="3" placeholder="Tuliskan contoh algoritma yang kamu temui..." style="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:12px;font:inherit"></textarea>
+  <div class="btnrow"><button class="secondary" onclick="saveReflection()">Simpan refleksi</button><button class="primary" onclick="restart()">Ulangi pembelajaran</button></div>
+  <div id="reflectionFeedback" class="feedback" aria-live="polite"></div>
+</section>
+</main>
+</div>
+<div class="footer">Dikembangkan dengan bantuan KA Generatif sebagai media belajar Informatika • SMPN 3 Bungoro</div>
+</div>
+<script>
+const pages=['learn','practice','quiz','result'];
+let completed={learn:false,practice:false,quiz:false};
+let quizScore=0, orderCorrect=false;
+const original=[
+"Klik tombol kirim atau serahkan tugas.",
+"Buka platform pembelajaran dan masuk ke akun.",
+"Pilih kelas atau mata pelajaran yang sesuai.",
+"Pilih tugas yang akan dikumpulkan.",
+"Unggah file tugas yang sudah disiapkan."
+];
+const correctOrder=[
+"Buka platform pembelajaran dan masuk ke akun.",
+"Pilih kelas atau mata pelajaran yang sesuai.",
+"Pilih tugas yang akan dikumpulkan.",
+"Unggah file tugas yang sudah disiapkan.",
+"Klik tombol kirim atau serahkan tugas."
+];
+let items=[];
+function showPage(id){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));
+ document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ if(id==='result') updateResult();
+}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function updateProgress(){
+ const n=Object.values(completed).filter(Boolean).length;
+ document.getElementById('progressText').textContent=n+' dari 3 misi';
+ document.getElementById('progressPct').textContent=Math.round(n/3*100)+'%';
+ document.getElementById('progressBar').style.width=(n/3*100)+'%';
+}
+function completeLearn(){completed.learn=true;updateProgress();showPage('practice')}
+function renderList(){
+ const box=document.getElementById('sortList');box.innerHTML='';
+ items.forEach((item,i)=>{
+  const row=document.createElement('div');row.className='sortitem';
+  const txt=document.createElement('div');txt.className='txt';txt.textContent=(i+1)+'. '+item;
+  const ctr=document.createElement('div');ctr.className='controls';
+  const up=document.createElement('button');up.className='move';up.textContent='↑';up.title='Pindah ke atas';up.disabled=i===0;up.onclick=()=>moveItem(i,-1);
+  const down=document.createElement('button');down.className='move';down.textContent='↓';down.title='Pindah ke bawah';down.disabled=i===items.length-1;down.onclick=()=>moveItem(i,1);
+  ctr.append(up,down);row.append(txt,ctr);box.append(row);
+ });
+}
+function moveItem(i,d){const j=i+d;if(j<0||j>=items.length)return;[items[i],items[j]]=[items[j],items[i]];renderList()}
+function shuffleOrder(){items=[...original].sort(()=>Math.random()-.5);document.getElementById('orderFeedback').className='feedback';renderList()}
+function checkOrder(){
+ orderCorrect=items.every((v,i)=>v===correctOrder[i]);
+ const f=document.getElementById('orderFeedback');f.className='feedback show '+(orderCorrect?'good':'bad');
+ f.textContent=orderCorrect?'Hebat! Urutan algoritmamu sudah benar, logis, dan sistematis. Misi latihan selesai.':'Belum tepat. Perhatikan hubungan antar langkah: masuk ke platform terlebih dahulu, lalu pilih tugas, unggah file, dan kirim.';
+ if(orderCorrect){completed.practice=true;updateProgress();setTimeout(()=>showPage('quiz'),900)}
+}
+function submitQuiz(){
+ const key={q1:'b',q2:'c',q3:'a'};let answered=0,correct=0;
+ for(const q in key){const el=document.querySelector('input[name="'+q+'"]:checked');if(el){answered++;if(el.value===key[q])correct++}}
+ const f=document.getElementById('quizFeedback');
+ if(answered<3){f.className='feedback show bad';f.textContent='Jawab semua pertanyaan terlebih dahulu. Kamu baru menjawab '+answered+' dari 3 soal.';return}
+ quizScore=Math.round(correct/3*100);completed.quiz=true;updateProgress();
+ f.className='feedback show '+(correct===3?'good':'bad');
+ f.textContent='Jawaban benar: '+correct+' dari 3. Skor kuis: '+quizScore+'. '+(correct===3?'Luar biasa!':'Tetap semangat. Baca kembali materi dan coba lagi.');
+ setTimeout(()=>showPage('result'),1200);
+}
+function updateResult(){
+ const practice=orderCorrect?40:0,learn=completed.learn?20:0;
+ const total=Math.round(learn+practice+quizScore*.4);
+ document.getElementById('finalScore').textContent=total;
+ document.getElementById('scoreBar').style.width=total+'%';
+ let msg=total>=85?'Luar biasa! Kamu sudah memahami konsep dan penerapan algoritma.':total>=70?'Bagus! Kamu sudah memahami sebagian besar materi.': 'Terus berlatih. Pelajari kembali urutan langkah dan coba tantangannya lagi.';
+ document.getElementById('resultMessage').textContent=msg+' (Materi 20 poin, latihan 40 poin, kuis 40 poin).';
+}
+function saveReflection(){const v=document.getElementById('reflection').value.trim();const f=document.getElementById('reflectionFeedback');f.className='feedback show '+(v?'good':'bad');f.textContent=v?'Refleksi tersimpan pada halaman ini. Terima kasih sudah berpikir kritis!':'Tuliskan refleksimu terlebih dahulu.'}
+function restart(){completed={learn:false,practice:false,quiz:false};quizScore=0;orderCorrect=false;items=[...original].sort(()=>Math.random()-.5);document.getElementById('quizForm').reset();document.getElementById('orderFeedback').className='feedback';document.getElementById('quizFeedback').className='feedback';document.getElementById('reflection').value='';document.getElementById('reflectionFeedback').className='feedback';updateProgress();renderList();showPage('learn')}
+items=[...original].sort(()=>Math.random()-.5);renderList();updateProgress();
+</script>
+</body>
+</html>
